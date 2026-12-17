@@ -2,13 +2,14 @@ package model;
 
 public class InternationalTerminalFactory extends AbstractTerminalFactory {
 
-    private static InternationalTerminalFactory instance;
-
     private InternationalTerminalFactory() {}
 
-    public static synchronized InternationalTerminalFactory getInstance() {
-        if (instance == null) instance = new InternationalTerminalFactory();
-        return instance;
+    private static class Holder {
+        private static final InternationalTerminalFactory INSTANCE = new InternationalTerminalFactory();
+    }
+
+    public static InternationalTerminalFactory getInstance() {
+        return Holder.INSTANCE;
     }
 
     @Override

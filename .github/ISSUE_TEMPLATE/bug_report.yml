@@ -1,0 +1,54 @@
+name: Bug report
+description: Report a reproducible defect with severity and environment details.
+title: "[BUG] SCRUM-___: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: input
+    id: jira
+    attributes:
+      label: Jira issue key
+      description: Create or identify the Jira Bug first and use its key in this title.
+      placeholder: SCRUM-123
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options: [Critical, High, Medium, Low]
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser or client, Java version, OS, database version, and build/commit.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+      description: Provide the smallest exact sequence that reproduces the defect.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result and evidence
+      description: Include sanitized logs or screenshots; remove credentials and personal data.
+    validations:
+      required: true
+  - type: textarea
+    id: root-cause
+    attributes:
+      label: Root cause category and initial analysis
+      description: Requirement, design, coding, test gap, environment, dependency, or unknown. Major defects require a 5 Whys or Fishbone RCA in Jira.
+    validations:
+      required: true

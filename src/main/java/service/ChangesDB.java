@@ -8,18 +8,12 @@ import java.util.List;
 
 public class ChangesDB {
 
-    private Connection con;
-
-    public ChangesDB() {
-        this.con = DB.getConnection();
-    }
-
     // ================= INSERT FLIGHT CHANGE =================
     public boolean insertChange(int flightId, String message) {
 
         String sql = "INSERT INTO changes (flight_id, message) VALUES (?, ?)";
 
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DB.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setInt(1, flightId);
             ps.setString(2, message);
@@ -43,7 +37,7 @@ public class ChangesDB {
             "JOIN boarding_pass bp ON c.flight_id = bp.flight_id " +
             "WHERE bp.passenger_id = ?";
 
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DB.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setInt(1, passengerId);
             ResultSet rs = ps.executeQuery();

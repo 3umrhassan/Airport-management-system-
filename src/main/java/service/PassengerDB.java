@@ -7,17 +7,11 @@ import java.sql.*;
 
 public class PassengerDB {
 
-    private Connection con;
-
-    public PassengerDB() {
-        this.con = DB.getConnection();
-    }
-
     public Passenger login(String ssn) {
 
         String sql = "SELECT * FROM passenger WHERE social_security_no = ?";
 
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DB.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, ssn);
             ResultSet rs = ps.executeQuery();
 
@@ -37,7 +31,7 @@ public class PassengerDB {
 
         String sql = "INSERT INTO passenger (name, social_security_no) VALUES (?,?)";
 
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DB.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, p.getName());
             ps.setString(2, p.getSsn());
@@ -53,7 +47,7 @@ public class PassengerDB {
 
         String sql = "SELECT * FROM passenger WHERE social_security_no = ?";
 
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DB.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, ssn);
             ResultSet rs = ps.executeQuery();

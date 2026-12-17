@@ -7,16 +7,10 @@ import java.util.*;
 
 public class TerminalDB {
 
-    private Connection con;
-
-    public TerminalDB() {
-        this.con = DB.getConnection();
-    }
-
     public boolean insertTerminal(Terminal t) {
         String sql = "INSERT INTO terminal (terminal_id, name) VALUES (?, ?)";
 
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DB.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, t.getTerminalId());
             ps.setString(2, t.getName().toLowerCase());
             return ps.executeUpdate() > 0;
@@ -30,7 +24,7 @@ public class TerminalDB {
     public Terminal getTerminalById(int id) {
         String sql = "SELECT * FROM terminal WHERE terminal_id = ?";
 
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DB.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, id);
 
             ResultSet rs = ps.executeQuery();
@@ -58,7 +52,7 @@ public class TerminalDB {
 
         String sql = "SELECT * FROM terminal WHERE LOWER(name) = ? LIMIT 1";
 
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DB.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, type);
             ResultSet rs = ps.executeQuery();
@@ -90,7 +84,8 @@ public class TerminalDB {
         List<Terminal> list = new ArrayList<>();
         String sql = "SELECT * FROM terminal";
 
-        try (PreparedStatement ps = con.prepareStatement(sql);
+        try (Connection con = DB.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {

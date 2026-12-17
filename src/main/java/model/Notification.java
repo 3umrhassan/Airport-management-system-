@@ -20,7 +20,7 @@ public class Notification {
 		this.flightId = flightId;
 		this.terminalId = terminalId;
 		this.message = message;
-		this.createdAt = createdAt;
+		this.createdAt = copyTimestamp(createdAt);
 	}
 	public int getNotificationId() {
 		return notificationId;
@@ -53,10 +53,14 @@ public class Notification {
 		this.message = message;
 	}
 	public Timestamp getCreatedAt() {
-		return createdAt;
+		return copyTimestamp(createdAt);
 	}
 	public void setCreatedAt(Timestamp timestamp) {
-		this.createdAt = timestamp;
+		this.createdAt = copyTimestamp(timestamp);
+	}
+
+	private static Timestamp copyTimestamp(Timestamp timestamp) {
+		return timestamp == null ? null : Timestamp.valueOf(timestamp.toLocalDateTime());
 	}
 
     // getters and setters...

@@ -19,6 +19,12 @@ List<Flight> flights = (p != null) ? p.getItinerary().getFlights() : new ArrayLi
 
 <h2 class="text-center" style="color:#003366;">My Itinerary</h2>
 
+<% String itineraryMessage = (String) session.getAttribute("itineraryMessage");
+   if (itineraryMessage != null) {
+       session.removeAttribute("itineraryMessage"); %>
+<div class="alert alert-info" role="status"><%= itineraryMessage %></div>
+<% } %>
+
 <% if (flights.isEmpty()) { %>
 
 <h4 class="text-center" style="color:#666;">No flights added.</h4>

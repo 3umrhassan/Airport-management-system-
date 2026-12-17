@@ -22,14 +22,9 @@ public class PassengerLoginServlet extends HttpServlet {
 
         String ssn = request.getParameter("ssn");
 
-        // DEBUG
-        System.out.println("DEBUG: SSN entered = " + ssn);
-
-        // ADMIN LOGIN
-        if ("admin".equals(ssn)) {
-            HttpSession session = request.getSession();
-            session.setAttribute("admin", true);
-            response.sendRedirect(request.getContextPath() + "/adminDashboard.jsp");
+        if (ssn == null || ssn.isBlank()) {
+            request.setAttribute("error", "Invalid SSN. Try again.");
+            request.getRequestDispatcher("/login.jsp").forward(request, response);
             return;
         }
 
@@ -37,12 +32,10 @@ public class PassengerLoginServlet extends HttpServlet {
         PassengerDB pdb = new PassengerDB();
         Passenger passenger = pdb.getPassengerBySSN(ssn);
 
-        // DEBUG
-        System.out.println("DEBUG: Passenger = " + passenger);
-
         if (passenger != null) {
 
             HttpSession session = request.getSession();
+            request.changeSessionId();
             session.setAttribute("passenger", passenger);
 
             response.sendRedirect(request.getContextPath() + "/index.jsp");

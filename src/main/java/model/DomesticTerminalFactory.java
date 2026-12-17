@@ -2,14 +2,14 @@ package model;
 
 public class DomesticTerminalFactory extends AbstractTerminalFactory {
 
-    private static DomesticTerminalFactory instance;
-
     private DomesticTerminalFactory() {}
 
     public static DomesticTerminalFactory getInstance() {
-        if (instance == null)
-            instance = new DomesticTerminalFactory();
-        return instance;
+        return Holder.INSTANCE;
+    }
+
+    private static class Holder {
+        private static final DomesticTerminalFactory INSTANCE = new DomesticTerminalFactory();
     }
 
     @Override

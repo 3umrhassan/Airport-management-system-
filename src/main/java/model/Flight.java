@@ -1,6 +1,10 @@
 package model;
 
-public class Flight {
+import java.io.Serializable;
+
+public class Flight implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private int flightId;
     private String source;
@@ -26,4 +30,15 @@ public class Flight {
 
     public int getTerminalId() { return terminalId; }
     public void setTerminalId(int terminalId) { this.terminalId = terminalId; }
+
+    public Flight copy() {
+        Flight copy = new Flight();
+        copy.flightId = flightId;
+        copy.source = source;
+        copy.destination = destination;
+        copy.departureTime = departureTime;
+        copy.status = status;
+        copy.terminalId = terminalId;
+        return copy;
+    }
 }

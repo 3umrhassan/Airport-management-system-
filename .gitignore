@@ -1,12 +1,13 @@
-# Eclipse generated output
+# Maven build output
+target/
+
+# Eclipse-generated output and workspace metadata
 build/
 bin/
-
-# Eclipse workspace metadata
 .metadata/
 
-# Java compiled files
-*.class
-
-# Temporary files
+# Static-analysis reports and local files
+.scannerwork/
+dependency-check-report.html
+dependency-check-report.json
 *.tmp

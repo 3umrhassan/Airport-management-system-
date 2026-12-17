@@ -1,49 +1,59 @@
 package controller;
 
 import model.Flight;
-import service.FlightDB;
+import model.FlightStatusLifecycle;
 import service.ChangesDB;
+import service.FlightDB;
 
-import javax.servlet.*;
-import javax.servlet.http.*;
-import javax.servlet.annotation.*;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.time.Instant;
 
 @WebServlet("/UpdateFlight")
 public class UpdateFlightServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
 
-    /**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
-
-	@Override
-    protected void doPost(HttpServletRequest req, HttpServletResponse res)
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
-        int flightId = Integer.parseInt(req.getParameter("flightId"));
-        String newStatus = req.getParameter("status");
-
-        FlightDB fdb = new FlightDB();
-        Flight f = fdb.getFlightById(flightId);
-
-        if (f == null) {
-            req.setAttribute("error", "Flight not found");
-            req.getRequestDispatcher("addUpdateFlight.jsp").forward(req, res);
+        final int flightId;
+        try {
+            flightId = Integer.parseInt(request.getParameter("flightId"));
+        } catch (NumberFormatException exception) {
+            request.setAttribute("error", "Flight not found");
+            request.getRequestDispatcher("addUpdateFlight.jsp").forward(request, response);
             return;
         }
 
-        // 1️⃣ UPDATE FLIGHT STATUS
-        fdb.updateFlightStatus(flightId, newStatus);
+        String nextStatus = request.getParameter("status");
+        FlightDB flights = new FlightDB();
+        Flight flight = flights.getFlightById(flightId);
+        if (flight == null) {
+            request.setAttribute("error", "Flight not found");
+            request.getRequestDispatcher("addUpdateFlight.jsp").forward(request, response);
+            return;
+        }
 
-        // 2️⃣ INSERT CHANGE (OBSERVER EFFECT)
-        String msg = "Flight from " + f.getSource() +
-                     " to " + f.getDestination() +
-                     " is now " + newStatus;
+        if (!FlightStatusLifecycle.canTransition(flight.getStatus(), nextStatus)) {
+            request.setAttribute("error", "Invalid flight status transition.");
+            request.getRequestDispatcher("addUpdateFlight.jsp").forward(request, response);
+            return;
+        }
 
-        ChangesDB cdb = new ChangesDB();
-        cdb.insertChange(flightId, msg);
+        if (!flights.updateFlightStatus(flightId, nextStatus)) {
+            request.setAttribute("error", "Unable to update flight status.");
+            request.getRequestDispatcher("addUpdateFlight.jsp").forward(request, response);
+            return;
+        }
 
-        res.sendRedirect("addUpdateFlight.jsp");
+        String message = "Flight from " + flight.getSource() + " to " + flight.getDestination()
+                + " changed from " + flight.getStatus() + " to " + nextStatus
+                + " at " + Instant.now();
+        new ChangesDB().insertChange(flightId, message);
+        response.sendRedirect("addUpdateFlight.jsp");
     }
 }

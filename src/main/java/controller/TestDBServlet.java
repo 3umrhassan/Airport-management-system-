@@ -20,12 +20,10 @@ public class TestDBServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
 
-        Connection c = DB.getConnection();
-
-        if (c != null) {
-            resp.getWriter().println("DB CONNECTION OK: " + c.toString());
-        } else {
-            resp.getWriter().println("DB CONNECTION FAILED");
+        try (Connection connection = DB.getConnection()) {
+            resp.getWriter().println("DB CONNECTION OK: " + connection);
+        } catch (IllegalStateException | java.sql.SQLException e) {
+            resp.sendError(HttpServletResponse.SC_SERVICE_UNAVAILABLE, "Database is unavailable.");
         }
     }
 }

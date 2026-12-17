@@ -8,17 +8,11 @@ import java.util.*;
 
 public class BoardingPassDB {
 
-    private Connection con;
-
-    public BoardingPassDB() {
-        this.con = DB.getConnection();
-    }
-
     public boolean insertBoardingPass(BoardingPass bp) {
 
         String sql = "INSERT INTO boarding_pass (passenger_id, flight_id, terminal_id, total_price) VALUES(?,?,?,?)";
 
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DB.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setInt(1, bp.getPassengerId());
             ps.setInt(2, bp.getFlightId());
@@ -43,7 +37,7 @@ public class BoardingPassDB {
 
         String sql = "SELECT * FROM boarding_pass WHERE passenger_id=?";
 
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DB.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setInt(1, passengerId);
             ResultSet rs = ps.executeQuery();

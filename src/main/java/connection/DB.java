@@ -2,37 +2,32 @@ package connection;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.SQLException;
 
-public class DB {
+public final class DB {
 
-    private static DB instance;
-    private Connection connection;
+    private static final String DEFAULT_URL =
+            "jdbc:mysql://localhost:3306/airport?useSSL=true&serverTimezone=UTC";
 
-    private DB() {
+    private DB() {}
+
+    public static Connection getConnection() {
+        String configuredUrl = System.getenv("AIRPORT_DB_URL");
+        String url = configuredUrl == null || configuredUrl.isBlank() ? DEFAULT_URL : configuredUrl;
+        String username = requireEnvironment("AIRPORT_DB_USERNAME");
+        String password = requireEnvironment("AIRPORT_DB_PASSWORD");
         try {
-            // Load MySQL Driver
-            Class.forName("com.mysql.cj.jdbc.Driver");
-            System.out.println("MySQL Driver Loaded Successfully");
-
-            // Build connection
-            String url = "jdbc:mysql://localhost:3306/airport?useSSL=false&serverTimezone=UTC";
-            String username = "root";
-            String password = "1234";
-
-            connection = DriverManager.getConnection(url, username, password);
-
-            System.out.println("DATABASE CONNECTED SUCCESSFULLY!");
-
-        } catch (Exception e) {
-            System.out.println("❌ DATABASE CONNECTION FAILED");
-            e.printStackTrace(); // ← MUST HAVE THIS
+            return DriverManager.getConnection(url, username, password);
+        } catch (SQLException e) {
+            throw new IllegalStateException("Airport database is unavailable.", e);
         }
     }
 
-    public static synchronized Connection getConnection() {
-        if (instance == null) {
-            instance = new DB();
+    private static String requireEnvironment(String name) {
+        String value = System.getenv(name);
+        if (value == null || value.isBlank()) {
+            throw new IllegalStateException("Required database setting is missing: " + name);
         }
-        return instance.connection;
+        return value;
     }
 }

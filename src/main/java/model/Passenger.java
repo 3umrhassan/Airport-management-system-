@@ -1,8 +1,11 @@
 package model;
 
+import java.io.Serializable;
 
 
-public class Passenger {
+public class Passenger implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private int passengerId;
     private String name;
@@ -31,5 +34,10 @@ public class Passenger {
     public String getSsn() { return ssn; }
     public void setSsn(String ssn) { this.ssn = ssn; }
 
-    public Itinerary getItinerary() { return itinerary; }
+    public Itinerary getItinerary() { return itinerary.copy(); }
+
+    public boolean addFlightToItinerary(Flight flight) { return itinerary.addFlight(flight); }
+    public void removeFlightFromItinerary(int flightId) { itinerary.removeFlight(flightId); }
+    public boolean hasItineraryFlights() { return !itinerary.getFlights().isEmpty(); }
+    public void clearItinerary() { itinerary.clear(); }
 }

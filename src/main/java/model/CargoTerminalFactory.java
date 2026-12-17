@@ -2,13 +2,14 @@ package model;
 
 public class CargoTerminalFactory extends AbstractTerminalFactory {
 
-    private static CargoTerminalFactory instance;
-
     private CargoTerminalFactory() {}
 
-    public static synchronized CargoTerminalFactory getInstance() {
-        if (instance == null) instance = new CargoTerminalFactory();
-        return instance;
+    private static class Holder {
+        private static final CargoTerminalFactory INSTANCE = new CargoTerminalFactory();
+    }
+
+    public static CargoTerminalFactory getInstance() {
+        return Holder.INSTANCE;
     }
 
     @Override

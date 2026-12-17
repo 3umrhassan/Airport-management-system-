@@ -9,19 +9,13 @@ import java.util.List;
 
 public class FlightDB {
 
-    private Connection con;
-
-    public FlightDB() {
-        this.con = DB.getConnection();
-    }
-
     // ================= ADD FLIGHT =================
     public boolean addFlight(Flight f) {
 
         String sql = "INSERT INTO flight (source, destination, departure_time, status, terminal_id) " +
                      "VALUES (?, ?, ?, ?, ?)";
 
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DB.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, f.getSource());
             ps.setString(2, f.getDestination());
@@ -42,7 +36,7 @@ public class FlightDB {
 
         String sql = "SELECT * FROM flight WHERE flight_id = ?";
 
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DB.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setInt(1, id);
             ResultSet rs = ps.executeQuery();
@@ -69,7 +63,7 @@ public class FlightDB {
 
         String sql = "UPDATE flight SET status = ? WHERE flight_id = ?";
 
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DB.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, status);
             ps.setInt(2, id);
@@ -87,7 +81,7 @@ public class FlightDB {
         List<Flight> list = new ArrayList<>();
         String sql = "SELECT * FROM flight WHERE source = ? AND destination = ?";
 
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DB.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, src);
             ps.setString(2, dest);
@@ -116,7 +110,8 @@ public class FlightDB {
         List<Flight> list = new ArrayList<>();
         String sql = "SELECT * FROM flight";
 
-        try (PreparedStatement ps = con.prepareStatement(sql);
+        try (Connection con = DB.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {

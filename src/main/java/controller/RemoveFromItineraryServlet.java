@@ -21,7 +21,7 @@ public class RemoveFromItineraryServlet extends HttpServlet {
         Passenger p = (Passenger) req.getSession().getAttribute("passenger");
         int flightId = Integer.parseInt(req.getParameter("flightId"));
 
-        p.getItinerary().removeFlight(flightId);
+        p.removeFlightFromItinerary(flightId);
 
         res.sendRedirect("itinerary.jsp");
     }

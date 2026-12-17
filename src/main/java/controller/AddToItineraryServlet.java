@@ -41,7 +41,7 @@ public class AddToItineraryServlet extends HttpServlet {
         Flight f = new FlightDB().getFlightById(flightId);
         if (f == null) {
             session.setAttribute("itineraryMessage", "That flight is no longer available.");
-        } else if (!p.getItinerary().addFlight(f)) {
+        } else if (!p.addFlightToItinerary(f)) {
             session.setAttribute("itineraryMessage", "That flight is already in your itinerary.");
         } else {
             session.setAttribute("itineraryMessage", "Flight added to your itinerary.");

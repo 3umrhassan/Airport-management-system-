@@ -9,14 +9,12 @@ import java.util.List;
 
 public class NotificationDB {
 
-    private static Connection con = DB.getConnection();
-
     // INSERT NOTIFICATION
     public static boolean addNotification(int passengerId, int flightId, int terminalId, String message) {
 
         String sql = "INSERT INTO notifications (passenger_id, flight_id, terminal_id, message) VALUES (?, ?, ?, ?)";
 
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DB.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setInt(1, passengerId);
             ps.setInt(2, flightId);
@@ -43,7 +41,7 @@ public class NotificationDB {
 
         String sql = "SELECT * FROM notifications WHERE passenger_id = ? ORDER BY notification_id DESC";
 
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
+        try (Connection con = DB.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setInt(1, passengerId);
 

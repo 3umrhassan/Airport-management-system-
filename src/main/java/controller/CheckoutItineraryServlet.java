@@ -25,7 +25,7 @@ public class CheckoutItineraryServlet extends HttpServlet {
             return;
         }
 
-        if (p.getItinerary().getFlights().isEmpty()) {
+        if (!p.hasItineraryFlights()) {
             req.getSession().setAttribute("itineraryMessage", "Add at least one flight before check-in.");
             res.sendRedirect(req.getContextPath() + "/itinerary.jsp");
             return;
@@ -53,7 +53,7 @@ public class CheckoutItineraryServlet extends HttpServlet {
         AirportFacade facade = new AirportFacade(strategy);
         facade.checkIn(p, p.getItinerary());
 
-        p.getItinerary().clear();
+        p.clearItinerary();
 
         res.sendRedirect("boarding.jsp");
     }

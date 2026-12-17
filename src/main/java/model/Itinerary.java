@@ -4,8 +4,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Enumeration;
 import java.util.List;
+import java.io.Serializable;
 
-public class Itinerary {
+public class Itinerary implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private List<Flight> flights = new ArrayList<>();
 
@@ -38,5 +41,13 @@ public class Itinerary {
 
     public void clear() {
         flights.clear();
+    }
+
+    public Itinerary copy() {
+        Itinerary copy = new Itinerary();
+        for (Flight flight : flights) {
+            copy.addFlight(flight.copy());
+        }
+        return copy;
     }
 }

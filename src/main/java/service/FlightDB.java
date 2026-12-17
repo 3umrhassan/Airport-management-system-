@@ -108,7 +108,7 @@ public class FlightDB {
     public List<Flight> getAllFlights() {
 
         List<Flight> list = new ArrayList<>();
-        String sql = "SELECT * FROM flight";
+        String sql = "SELECT * FROM flight ORDER BY departure_time ASC, flight_id ASC";
 
         try (Connection con = DB.getConnection();
              PreparedStatement ps = con.prepareStatement(sql);
@@ -131,3 +131,4 @@ public class FlightDB {
         return list;
     }
 }
+

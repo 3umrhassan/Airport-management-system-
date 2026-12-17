@@ -49,6 +49,7 @@ public class FlightDB {
                 f.setDepartureTime(rs.getString("departure_time"));
                 f.setStatus(rs.getString("status"));
                 f.setTerminalId(rs.getInt("terminal_id"));
+                f.setGate(rs.getString("gate"));
                 return f;
             }
 
@@ -95,6 +96,7 @@ public class FlightDB {
                 f.setDepartureTime(rs.getString("departure_time"));
                 f.setStatus(rs.getString("status"));
                 f.setTerminalId(rs.getInt("terminal_id"));
+                f.setGate(rs.getString("gate"));
                 list.add(f);
             }
 
@@ -122,6 +124,7 @@ public class FlightDB {
                 f.setDepartureTime(rs.getString("departure_time"));
                 f.setStatus(rs.getString("status"));
                 f.setTerminalId(rs.getInt("terminal_id"));
+                f.setGate(rs.getString("gate"));
                 list.add(f);
             }
 
@@ -130,4 +133,20 @@ public class FlightDB {
         }
         return list;
     }
+    public boolean updateFlightGate(int flightId, String gate) {
+        if (flightId <= 0 || gate == null || gate.trim().isEmpty()) {
+            return false;
+        }
+        String sql = "UPDATE flight SET gate = ? WHERE flight_id = ?";
+        try (Connection con = DB.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, gate.trim());
+            ps.setInt(2, flightId);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            // The unique (gate, departure_time) constraint rejects conflicts, including concurrent assignments.
+            return false;
+        }
+    }
 }
+
+

@@ -12,6 +12,7 @@ public class Flight implements Serializable {
     private String departureTime; // DATETIME as String
     private String status;
     private int terminalId;
+    private String gate;
 
     public int getFlightId() { return flightId; }
     public void setFlightId(int flightId) { this.flightId = flightId; }
@@ -28,6 +29,9 @@ public class Flight implements Serializable {
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
 
+    public String getGate() { return gate; }
+    public void setGate(String gate) { this.gate = gate == null ? null : gate.trim(); }
+
     public int getTerminalId() { return terminalId; }
     public void setTerminalId(int terminalId) { this.terminalId = terminalId; }
 
@@ -39,6 +43,9 @@ public class Flight implements Serializable {
         copy.departureTime = departureTime;
         copy.status = status;
         copy.terminalId = terminalId;
+        copy.gate = gate;
         return copy;
     }
 }
+
+
